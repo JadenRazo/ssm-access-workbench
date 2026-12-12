@@ -16,3 +16,7 @@ TestResults/
 __pycache__/
 .DS_Store
 Thumbs.db
+
+# Local AI-tool files
+CLAUDE.md
+.claude/
