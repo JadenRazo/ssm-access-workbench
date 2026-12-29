@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Set up once, then the same checks before every connection</title>
+<desc id="d">Three lanes. An administrator generates a policy and a session document, reviews them, creates them in the AWS console, and closes inbound port 22 after a recovery test. An operator runs a setup script once that checks tools, signs in, verifies the account and role and saves the settings. For every connection the launcher checks settings and tools, the AWS profile, the local port and the caller identity. Any failed check stops before a tunnel opens.</desc>
+<defs>
+<marker id="m-request" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#33475b">
+</path>
+</marker>
+</defs>
+<rect width="1600" height="800" fill="#ffffff">
+</rect>
+<text x="40" y="50" font-size="30" font-weight="700" fill="#1b2430" text-anchor="start">Set up once, then the same checks before every connection</text>
+<text x="40" y="78" font-size="17" font-weight="400" fill="#4a5866" text-anchor="start">The scripts never create AWS resources. An administrator does that by hand in the AWS console.</text>
+<rect x="40" y="112" width="1520" height="190" rx="6" fill="#fef7ef" stroke="#c2670f" stroke-width="2">
+</rect>
+<text x="56" y="137" font-size="16" font-weight="700" fill="#a04f06" text-anchor="start">1. An administrator prepares the access, once</text>
+<text x="56" y="157" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">New-AccessPackage.ps1 and the AWS console guide</text>
+<rect x="1320" y="124" width="226" height="28" rx="6" fill="#fff" stroke="#c2670f" stroke-width="1.5">
+</rect>
+<text x="1433" y="143" font-size="14.5" font-weight="700" fill="#a04f06" text-anchor="middle">Script makes no AWS calls</text>
+<rect x="40" y="322" width="1520" height="190" rx="6" fill="#f2f8fd" stroke="#2f6fbd" stroke-width="2">
+</rect>
+<text x="56" y="347" font-size="16" font-weight="700" fill="#1d5aa3" text-anchor="start">2. An operator sets up Windows, once</text>
+<text x="56" y="367" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Initialize-Workbench.ps1</text>
+<rect x="1273" y="334" width="273" height="28" rx="6" fill="#fff" stroke="#2f6fbd" stroke-width="1.5">
+</rect>
+<text x="1409.5" y="353" font-size="14.5" font-weight="700" fill="#1d5aa3" text-anchor="middle">Never edits an existing profile</text>
+<rect x="40" y="532" width="1520" height="190" rx="6" fill="#f2f8f0" stroke="#3c8a3c" stroke-width="2">
+</rect>
+<text x="56" y="557" font-size="16" font-weight="700" fill="#2c6f2c" text-anchor="start">3. Every connection</text>
+<text x="56" y="577" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Start-Workbench.ps1, or the desktop shortcut</text>
+<rect x="1257" y="544" width="289" height="28" rx="6" fill="#fff" stroke="#3c8a3c" stroke-width="1.5">
+</rect>
+<text x="1401.5" y="563" font-size="14.5" font-weight="700" fill="#2c6f2c" text-anchor="middle">Any failed check stops: no tunnel</text>
+<path d="M320,233L365,233" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M625,233L670,233" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M930,233L975,233" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1235,233L1280,233" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M320,443L365,443" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M625,443L670,443" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M930,443L975,443" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1235,443L1280,443" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M320,653L365,653" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M625,653L670,653" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M930,653L975,653" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1235,653L1280,653" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<rect x="60" y="186" width="260" height="94" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="72" y="214" width="38" height="38" viewBox="0 0 128 128"><linearGradient id="i1-a" x1="96.306" x2="25.454" y1="35.144" y2="98.431" gradientTransform="matrix(1 0 0 -1 0 128)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9c8ff"/><stop offset="1" stop-color="#c7e6ff"/></linearGradient><path fill="url(#i1-a)" fill-rule="evenodd" d="M7.2 110.5c-1.7 0-3.1-.7-4.1-1.9-1-1.2-1.3-2.9-.9-4.6l18.6-80.5c.8-3.4 4-6 7.4-6h92.6c1.7 0 3.1.7 4.1 1.9 1 1.2 1.3 2.9.9 4.6l-18.6 80.5c-.8 3.4-4 6-7.4 6H7.2z" clip-rule="evenodd" opacity=".8"/><linearGradient id="i1-b" x1="25.336" x2="94.569" y1="98.33" y2="36.847" gradientTransform="matrix(1 0 0 -1 0 128)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2d4664"/><stop offset=".169" stop-color="#29405b"/><stop offset=".445" stop-color="#1e2f43"/><stop offset=".79" stop-color="#0c131b"/><stop offset="1"/></linearGradient><path fill="url(#i1-b)" fill-rule="evenodd" d="M120.3 18.5H28.5c-2.9 0-5.7 2.3-6.4 5.2L3.7 104.3c-.7 2.9 1.1 5.2 4 5.2h91.8c2.9 0 5.7-2.3 6.4-5.2l18.4-80.5c.7-2.9-1.1-5.3-4-5.3z" clip-rule="evenodd"/><path fill="#2C5591" fill-rule="evenodd" d="M64.2 88.3h22.3c2.6 0 4.7 2.2 4.7 4.9s-2.1 4.9-4.7 4.9H64.2c-2.6 0-4.7-2.2-4.7-4.9s2.1-4.9 4.7-4.9zM78.7 66.5c-.4.8-1.2 1.6-2.6 2.6L34.6 98.9c-2.3 1.6-5.5 1-7.3-1.4-1.7-2.4-1.3-5.7.9-7.3l37.4-27.1v-.6l-23.5-25c-1.9-2-1.7-5.3.4-7.4 2.2-2 5.5-2 7.4 0l28.2 30c1.7 1.9 1.8 4.5.6 6.4z" clip-rule="evenodd"/><path fill="#FFF" fill-rule="evenodd" d="M77.6 65.5c-.4.8-1.2 1.6-2.6 2.6L33.6 97.9c-2.3 1.6-5.5 1-7.3-1.4-1.7-2.4-1.3-5.7.9-7.3l37.4-27.1v-.6l-23.5-25c-1.9-2-1.7-5.3.4-7.4 2.2-2 5.5-2 7.4 0l28.2 30c1.7 1.8 1.8 4.4.5 6.4zM63.5 87.8h22.3c2.6 0 4.7 2.1 4.7 4.6 0 2.6-2.1 4.6-4.7 4.6H63.5c-2.6 0-4.7-2.1-4.7-4.6 0-2.6 2.1-4.6 4.7-4.6z" clip-rule="evenodd"/></svg>
+<text x="122" y="220" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Answer prompts</text>
+<text x="122" y="241" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">account, instance,</text>
+<text x="122" y="260" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">role and local port</text>
+<rect x="365" y="186" width="260" height="94" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<text x="380" y="220" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Generated files</text>
+<text x="380" y="241" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">access policy and</text>
+<text x="380" y="260" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">session document</text>
+<rect x="670" y="186" width="260" height="94" rx="6" fill="#fff3e4" stroke="#b4530a" stroke-width="2.2">
+</rect>
+<text x="685" y="220" font-size="16.5" font-weight="700" fill="#994505" text-anchor="start">Review</text>
+<text x="685" y="241" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">read every permission</text>
+<text x="685" y="260" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">before using it</text>
+<rect x="975" y="186" width="260" height="94" rx="6" fill="#fff3e4" stroke="#b4530a" stroke-width="2.2">
+</rect>
+<text x="990" y="220" font-size="16.5" font-weight="700" fill="#994505" text-anchor="start">Create in AWS</text>
+<text x="990" y="241" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">document, permission set,</text>
+<text x="990" y="260" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">group and assignment</text>
+<rect x="1280" y="186" width="260" height="94" rx="6" fill="#fff9e0" stroke="#a37a00" stroke-width="2.2">
+</rect>
+<text x="1295" y="220" font-size="16.5" font-weight="700" fill="#7a5b00" text-anchor="start">Close port 22</text>
+<text x="1295" y="241" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">after a recovery test,</text>
+<text x="1295" y="260" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">not confirmed in the lab</text>
+<rect x="60" y="396" width="260" height="94" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="72" y="424" width="38" height="38" viewBox="0 0 128 128"><linearGradient id="i2-a" x1="96.306" x2="25.454" y1="35.144" y2="98.431" gradientTransform="matrix(1 0 0 -1 0 128)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9c8ff"/><stop offset="1" stop-color="#c7e6ff"/></linearGradient><path fill="url(#i2-a)" fill-rule="evenodd" d="M7.2 110.5c-1.7 0-3.1-.7-4.1-1.9-1-1.2-1.3-2.9-.9-4.6l18.6-80.5c.8-3.4 4-6 7.4-6h92.6c1.7 0 3.1.7 4.1 1.9 1 1.2 1.3 2.9.9 4.6l-18.6 80.5c-.8 3.4-4 6-7.4 6H7.2z" clip-rule="evenodd" opacity=".8"/><linearGradient id="i2-b" x1="25.336" x2="94.569" y1="98.33" y2="36.847" gradientTransform="matrix(1 0 0 -1 0 128)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2d4664"/><stop offset=".169" stop-color="#29405b"/><stop offset=".445" stop-color="#1e2f43"/><stop offset=".79" stop-color="#0c131b"/><stop offset="1"/></linearGradient><path fill="url(#i2-b)" fill-rule="evenodd" d="M120.3 18.5H28.5c-2.9 0-5.7 2.3-6.4 5.2L3.7 104.3c-.7 2.9 1.1 5.2 4 5.2h91.8c2.9 0 5.7-2.3 6.4-5.2l18.4-80.5c.7-2.9-1.1-5.3-4-5.3z" clip-rule="evenodd"/><path fill="#2C5591" fill-rule="evenodd" d="M64.2 88.3h22.3c2.6 0 4.7 2.2 4.7 4.9s-2.1 4.9-4.7 4.9H64.2c-2.6 0-4.7-2.2-4.7-4.9s2.1-4.9 4.7-4.9zM78.7 66.5c-.4.8-1.2 1.6-2.6 2.6L34.6 98.9c-2.3 1.6-5.5 1-7.3-1.4-1.7-2.4-1.3-5.7.9-7.3l37.4-27.1v-.6l-23.5-25c-1.9-2-1.7-5.3.4-7.4 2.2-2 5.5-2 7.4 0l28.2 30c1.7 1.9 1.8 4.5.6 6.4z" clip-rule="evenodd"/><path fill="#FFF" fill-rule="evenodd" d="M77.6 65.5c-.4.8-1.2 1.6-2.6 2.6L33.6 97.9c-2.3 1.6-5.5 1-7.3-1.4-1.7-2.4-1.3-5.7.9-7.3l37.4-27.1v-.6l-23.5-25c-1.9-2-1.7-5.3.4-7.4 2.2-2 5.5-2 7.4 0l28.2 30c1.7 1.8 1.8 4.4.5 6.4zM63.5 87.8h22.3c2.6 0 4.7 2.1 4.7 4.6 0 2.6-2.1 4.6-4.7 4.6H63.5c-2.6 0-4.7-2.1-4.7-4.6 0-2.6 2.1-4.6 4.7-4.6z" clip-rule="evenodd"/></svg>
+<text x="122" y="430" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Check tools</text>
+<text x="122" y="451" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">AWS CLI v2 and</text>
+<text x="122" y="470" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">session plugin</text>
+<rect x="365" y="396" width="260" height="94" rx="6" fill="#fff3e4" stroke="#b4530a" stroke-width="2.2">
+</rect>
+<text x="380" y="430" font-size="16.5" font-weight="700" fill="#994505" text-anchor="start">Sign in</text>
+<text x="380" y="451" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">AWS wizard, opened</text>
+<text x="380" y="470" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">in the browser</text>
+<rect x="670" y="396" width="260" height="94" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<text x="685" y="430" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Verify</text>
+<text x="685" y="451" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the account and role</text>
+<text x="685" y="470" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">that AWS reports</text>
+<rect x="975" y="396" width="260" height="94" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<text x="990" y="430" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Save settings</text>
+<text x="990" y="451" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">pins the exact role,</text>
+<text x="990" y="470" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">holds no secrets</text>
+<rect x="1280" y="396" width="260" height="94" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1295" y="430" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">Shortcut</text>
+<text x="1295" y="451" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">on the desktop,</text>
+<text x="1295" y="470" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">if the operator wants it</text>
+<rect x="60" y="606" width="260" height="94" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="75" y="640" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">Settings and tools</text>
+<text x="75" y="661" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">valid values, pinned role,</text>
+<text x="75" y="680" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">both tools installed</text>
+<rect x="365" y="606" width="260" height="94" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="380" y="640" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">AWS profile</text>
+<text x="380" y="661" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">right account and role,</text>
+<text x="380" y="680" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">no other credentials</text>
+<rect x="670" y="606" width="260" height="94" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="685" y="640" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">Local port</text>
+<text x="685" y="661" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">2222 is free on</text>
+<text x="685" y="680" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">this computer</text>
+<rect x="975" y="606" width="260" height="94" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="990" y="640" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">Identity</text>
+<text x="990" y="661" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">asks AWS who is calling,</text>
+<text x="990" y="680" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">signs in if needed</text>
+<rect x="1280" y="606" width="260" height="94" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1295" y="640" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">Tunnel opens</text>
+<text x="1295" y="661" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">now open the saved</text>
+<text x="1295" y="680" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">MobaXterm session</text>
+<rect x="40" y="760" width="30" height="20" rx="5" fill="#fff3e4" stroke="#b4530a" stroke-width="2">
+</rect>
+<text x="81" y="775" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">A person acts</text>
+<rect x="213.8" y="760" width="30" height="20" rx="5" fill="#fdeceb" stroke="#b3261b" stroke-width="2">
+</rect>
+<text x="254.8" y="775" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Check that can stop the connection</text>
+<rect x="547.2" y="760" width="30" height="20" rx="5" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2">
+</rect>
+<text x="588.2" y="775" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Result</text>
+<rect x="667.8000000000001" y="760" width="30" height="20" rx="5" fill="#fff9e0" stroke="#a37a00" stroke-width="2">
+</rect>
+<text x="708.8000000000001" y="775" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Not confirmed in the lab</text>
+</svg>
