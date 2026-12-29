@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Replace the access-path drawing with two pictures in `docs/diagrams/`: the access path, and setup with the checks before every connection. Reorder the README and add the lab status near the top.
 - Clarify the intended audience and access requirements across the README, security model, console guide, decision record, and case study.
 - Compare IP-restricted SSH and SSO/SSM fairly, including network controls, service dependencies, and credential exposure; update interview guidance and record the observed direct-route limitation.
 

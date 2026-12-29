@@ -4,6 +4,10 @@
 
 The operator keeps an SSH client. AWS becomes the gate for establishing the network path, and Linux remains responsible for authenticating and authorizing the shell.
 
+[![The access path from a Windows workstation through Session Manager to a Linux EC2 instance. Both ends connect outward to AWS, and direct SSH is closed in the target design](diagrams/access-path.png)](diagrams/access-path.svg)
+
+This is the target design. In the September 2026 lab the direct SSH rule was still open ([verification ledger](verification.md#source-lab-observations)).
+
 ## Components and ownership
 
 | Component | Owner | Responsibility |

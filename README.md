@@ -1,6 +1,6 @@
 <div align="center">
 
-![SSM Access Workbench — familiar SSH, a scoped AWS access path](docs/assets/banner.svg)
+![SSM Access Workbench: familiar SSH, a scoped AWS access path](https://cdn.jsdelivr.net/gh/JadenRazo/ssm-access-workbench@c89d679b228c0a3cbd4f2d250ee81c3c9ae77c08/docs/assets/banner.svg)
 
 # SSM Access Workbench
 
@@ -8,41 +8,60 @@
 
 **Keep MobaXterm. Put AWS identity in front of the connection.**
 
-Interactive PowerShell tools and an AWS console guide for authorized Windows operators who need MobaXterm SSH/SFTP access to Linux EC2 through IAM Identity Center and Session Manager.
+PowerShell tools and an AWS console guide for Windows operators who need SSH and SFTP access to a Linux EC2 instance through IAM Identity Center and Session Manager.
 
 [Start the lab](docs/aws-console-setup.md) · [Set up Windows](docs/windows-setup.md) · [Understand the design](docs/architecture.md) · [Read the case study](docs/case-study.md)
 
 </div>
 
----
+[![Access path. On a Windows workstation the launcher signs in through IAM Identity Center and starts the Session Manager plugin. MobaXterm connects to the plugin on 127.0.0.1 port 2222. The plugin and the SSM agent on the Linux EC2 instance each open an outbound connection to Session Manager. The agent reaches sshd on port 22 inside the instance. Direct SSH from outside is closed in the target design.](https://cdn.jsdelivr.net/gh/JadenRazo/ssm-access-workbench@c89d679b228c0a3cbd4f2d250ee81c3c9ae77c08/docs/diagrams/access-path.png)](docs/diagrams/access-path.svg)
+
+> **Status: a reference implementation tried in one lab, not a finished production rollout.** On 11 September 2026 the
+> scoped tunnel connected and the operator reported a working MobaXterm connection. The old direct SSH rule, limited to
+> one source IP, still worked, and its removal was not verified. SFTP was not tested separately.
+> [Verification ledger](docs/verification.md)
+
+## At a glance
+
+- **No inbound port in the target design.** The workstation and the instance both connect outward to AWS. Closing port 22
+  is a separate last step, after a recovery test.
+- **One instance, one document.** The role may start one custom Session document on one instance, and that document fixes
+  the destination to port 22 ([policy](examples/permission-set.json), [document](examples/session-document.json)).
+- **Wrong account or role: no tunnel.** The launcher checks both before it asks AWS for a session
+  ([Workbench.psm1](scripts/Workbench.psm1)).
+- **SSH still does its own job.** sshd checks a key and a Linux account. AWS access alone does not open a shell.
+- **Tests need no AWS account.** They run on Windows and Ubuntu for every change ([test scope](docs/verification.md#automated-checks)).
 
 ## The problem
 
-A Windows operator needs MobaXterm's terminal and SFTP browser, while the team wants centrally managed AWS authorization to be required for opening the access path. An SSH key and a source-IP restriction already provide authentication and network filtering, but they operate independently of the operator's AWS access. An SSM tunnel can make AWS authorization part of this workflow once alternate routes are closed.
+A Windows operator needs MobaXterm's terminal and file browser. The team wants AWS sign-in to be required before the
+connection can open. An SSH key and a source-IP rule already give authentication and network filtering, but they work
+independently of the operator's AWS access.
 
-This project packages that migration into something another operator can repeat: a console walkthrough, narrowly scoped policy templates, interactive workstation setup, and a launcher that refuses the wrong AWS account or role.
+An SSM tunnel makes AWS authorization part of the route, once the other routes are closed. Creating the tunnel does not
+remove the old route by itself.
 
-**The target design closes inbound TCP 22 after testing recovery.** Creating a tunnel alone does not remove the old route. SSH still authenticates a Linux account with its own key, and Session Manager does not record the contents of the SSH session. [AWS SSH documentation](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-enable-ssh-connections.html)
+## How the connection works
 
-## Where this pattern fits
+| Part | What it does |
+| :--- | :--- |
+| Launcher (`Start-Workbench.ps1`) | Checks settings, tools, profile, local port and identity, then starts the session |
+| IAM Identity Center | Browser sign-in with the organization's MFA policy. Issues temporary AWS access |
+| Permission set | Allows one instance and one administrator-owned Session document |
+| Session Manager | Joins the two outbound connections and carries the encrypted SSH traffic |
+| Session Manager plugin | Listens on `127.0.0.1:2222` on the workstation |
+| SSM agent and sshd | The agent connects to port 22 inside the instance. sshd checks the key and the Linux account |
 
-**This is a reference implementation for a specific access requirement, not an absolute best practice or a universal enterprise standard.** It fits authorized operators who need existing SSH/SFTP tooling and a team that wants to manage the AWS access path through Identity Center. Administrators must grant both the AWS permissions and the appropriate Linux access; installing the toolkit grants neither.
+1. **Identify the operator.** Identity Center issues temporary AWS access after the sign-in policy is satisfied.
+2. **Authorize the route.** IAM checks the instance and the document.
+3. **Authenticate on Linux.** MobaXterm connects to the local port and signs in with its SSH key.
 
-IP-restricted SSH with protected keys can also be a defensible design. This pattern adds centralized AWS authorization and supports removing inbound SSH, while retaining host credentials and adding dependencies on AWS sign-in, Session Manager, and its agent. It does not automatically retain the old source-IP restriction. Choose based on access, audit, network, and recovery requirements. [Compare the controls](docs/security-model.md#compared-with-ip-restricted-ssh) · [Review the alternatives](docs/decisions/001-access-pattern.md)
+The launcher's checks prevent mistakes. They are not a security boundary, because an operator can edit the script. The
+controls that hold are IAM, the network and sshd. [Trust boundaries and limits](docs/security-model.md)
 
-## The access path
+## Set up once, connect every day
 
-<p align="center">
-  <img src="docs/assets/access-path.svg" alt="An operator signs in through Identity Center. The CLI verifies the account and role, then requests the approved Session Manager document. MobaXterm connects to the local tunnel; the SSM agent carries the connection to Linux SSH. Both the workstation and agent initiate outbound connections to AWS. Inbound SSH is closed in the target design." width="660">
-</p>
-
-1. **Identify the operator.** Identity Center issues temporary AWS access after the organization's sign-in policy is satisfied.
-2. **Authorize the route.** IAM permits one instance and one administrator-owned Session document. That document fixes the destination to port 22.
-3. **Authenticate on Linux.** MobaXterm connects to `127.0.0.1:2222`; sshd checks the SSH key and Linux account.
-
-The local identity check prevents configuration mistakes. The enforceable controls are IAM, the network, and sshd. [Trust boundaries and limitations →](docs/security-model.md)
-
-## What is included
+[![Three lanes. An administrator generates a policy and a session document, reviews them, creates them in AWS and closes port 22 after a recovery test. An operator checks tools, signs in, verifies the role and saves settings. For every connection the launcher checks settings and tools, the AWS profile, the local port and the identity before the tunnel opens.](https://cdn.jsdelivr.net/gh/JadenRazo/ssm-access-workbench@c89d679b228c0a3cbd4f2d250ee81c3c9ae77c08/docs/diagrams/setup-and-connect.png)](docs/diagrams/setup-and-connect.svg)
 
 | Tool | Purpose | Changes |
 | :--- | :--- | :--- |
@@ -52,7 +71,9 @@ The local identity check prevents configuration mistakes. The enforceable contro
 | [`Test-Workbench.ps1`](scripts/Test-Workbench.ps1) | Check tools, SSO profile, caller identity, and local port | Read-only; no automatic login |
 | [`New-WorkbenchShortcut.ps1`](scripts/New-WorkbenchShortcut.ps1) | Create a desktop launcher for this checkout | A Windows `.lnk` file |
 
-The scripts ask for identifiers, never passwords, MFA codes, access keys, or private key contents. Existing toolkit configuration files and shortcuts are not overwritten; AWS CLI manages its own profile and SSO-session settings. AWS resources are configured in the console so each permission and dependency remains visible.
+The scripts ask for identifiers, never passwords, MFA codes, access keys, or private key contents. Existing toolkit
+configuration files and shortcuts are not overwritten; AWS CLI manages its own profile and SSO-session settings. AWS
+resources are created by hand in the console, so each permission and dependency stays visible.
 
 ## Get started
 
@@ -60,15 +81,15 @@ The scripts ask for identifiers, never passwords, MFA codes, access keys, or pri
 
 Download or clone this repository into a permanent folder, inspect the scripts, then open **PowerShell 7** in that folder.
 
-**Administrator — prepare the access path:**
+**1. Administrator: prepare the access path**
 
 ```powershell
 pwsh -NoProfile -File .\scripts\New-AccessPackage.ps1
 ```
 
-Follow the [AWS console guide](docs/aws-console-setup.md) to create the Session document, permission set, group assignment, and instance prerequisites. The generated JSON is a review package; nothing is applied automatically.
+Follow the [AWS console guide](docs/aws-console-setup.md) to create the Session document, permission set, group assignment, and instance prerequisites. The generated JSON is for review; nothing is applied automatically.
 
-**Operator — configure the workstation:**
+**2. Operator: configure the workstation**
 
 ```powershell
 pwsh -NoProfile -File .\scripts\Initialize-Workbench.ps1
@@ -76,9 +97,20 @@ pwsh -NoProfile -File .\scripts\Initialize-Workbench.ps1
 
 Save a MobaXterm session for `127.0.0.1`, port `2222` (or your agreed document port), your **Linux** username, and your protected SSH key. Verify the host fingerprint before accepting it. The [Windows guide](docs/windows-setup.md#3-save-the-mobaxterm-session) walks through the clicks.
 
-**Everyday use:** double-click **SSM Access Workbench**, complete browser sign-in if needed, wait for the port-open message, and open the saved MobaXterm session. Keep the tunnel window open while working.
+**3. Every day**
 
-## Security decisions worth understanding
+Double-click **SSM Access Workbench**, complete browser sign-in if needed, wait for the port-open message, and open the saved MobaXterm session. Keep the tunnel window open while working.
+
+## Where this pattern fits
+
+It fits authorized operators who need their existing SSH and SFTP tools, and a team that wants to manage the access path
+through Identity Center. Administrators must grant both the AWS permissions and the Linux access; installing the toolkit
+grants neither.
+
+**It is not a universal enterprise standard.** IP-restricted SSH with protected keys can also be a defensible design. This
+pattern adds central AWS authorization and makes it possible to remove inbound SSH. In return it keeps host credentials and
+depends on AWS sign-in, Session Manager and its agent. It does not keep the old source-IP restriction by itself.
+[Compare the controls](docs/security-model.md#compared-with-ip-restricted-ssh) · [Review the alternatives](docs/decisions/001-access-pattern.md)
 
 | Decision | What it achieves | What it does not establish |
 | :--- | :--- | :--- |
@@ -89,15 +121,40 @@ Save a MobaXterm session for `127.0.0.1`, port `2222` (or your agreed document p
 | Session lifecycle audit | Records AWS control-plane activity | Records SSH commands or SFTP file contents |
 | Account and role checks in the launcher | Catches wrong-profile and administrator-role mistakes | A security boundary against a user who can edit the script |
 
-A native SSM shell or a certificate-based access platform may fit better when avoiding long-lived SSH keys, recording commands, or issuing short-lived host credentials is required. Evaluate each option's actual capabilities and recovery requirements. [Decision record →](docs/decisions/001-access-pattern.md)
+A native SSM shell or a certificate-based access platform may fit better when you must avoid long-lived SSH keys, record
+commands, or issue short-lived host credentials. [Decision record](docs/decisions/001-access-pattern.md)
 
-## Evidence, not a completion badge
+## Evidence
 
-The source lab established an Identity Center role and a custom Session Manager tunnel to an EC2 instance; the operator reported a successful MobaXterm connection. Policy validation returned no findings, and simulation covered the intended resource scope. Those checks do **not** prove the final production hardening state.
+| What | Result | Limit |
+| :--- | :--- | :--- |
+| Scoped tunnel, 11 September 2026 | Session Manager showed a connected session owned by the expected role | Does not prove that direct SSH was closed |
+| MobaXterm, same lab | The operator reported a successful connection | No independent MobaXterm or SFTP test |
+| IAM policy | Access Analyzer returned no findings. Simulation allowed the intended target and denied others | Not the same as real denied API calls |
+| Automated tests, commit `8e1484c` | 47 passed on Windows Server 2025, 46 on Ubuntu 24.04 | AWS calls are replaced by test doubles |
 
-Automated tests exercise configuration validation, role checks, login failures, occupied ports, tunnel arguments, file preservation, and policy generation without AWS credentials. Real-cloud authorization, session termination, Windows desktop behavior, and host hardening have separate acceptance checks. [Verification ledger and test matrix →](docs/verification.md)
+The [verification ledger](docs/verification.md) has the full record and the 17 manual checks a deployment still needs.
 
-## Read the project
+## Problems solved
+
+| Problem | Cause | What changed |
+| :--- | :--- | :--- |
+| A correct-looking profile pointed to an administrator role in another AWS account | A profile name proves nothing about the account behind it | The launcher checks the profile, the account and the pinned role before every session |
+| An IAM user was refused although the MFA device was valid | The policy was attached as a permissions boundary, which limits access but grants none | The [IAM guide](docs/iam-policy.md) says what a boundary does and does not grant |
+| The documentation check failed on Windows only | Text was decoded with the system language setting | Files are read as UTF-8 explicitly |
+
+The first two are told in the [case study](docs/case-study.md), the third in the [verification ledger](docs/verification.md#repository-review-record).
+
+## Run the checks
+
+```powershell
+pwsh -NoProfile -File .\tests\Run-Tests.ps1
+python .\tests\check_repository.py
+```
+
+No AWS account or test framework installation is required. GitHub Actions runs the same checks on Windows and Linux.
+
+## Documentation
 
 | If you want to… | Read |
 | :--- | :--- |
@@ -110,13 +167,8 @@ Automated tests exercise configuration validation, role checks, login failures, 
 | Understand what happened and practice explaining it | [Case study](docs/case-study.md) · [Interview preparation](docs/interview-prep.md) |
 | Contribute or verify a change | [Contributing](CONTRIBUTING.md) · [Verification](docs/verification.md) |
 
-## Run the checks
+AWS's own description of this connection type: [SSH connections through Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-enable-ssh-connections.html).
 
-```powershell
-pwsh -NoProfile -File .\tests\Run-Tests.ps1
-python .\tests\check_repository.py
-```
-
-No AWS account or test framework installation is required. GitHub Actions runs the same checks on Windows and Linux. The [test scope](docs/verification.md#automated-checks) explains what is mocked and what is executed for real.
+The pictures in `docs/diagrams/` are SVG files that can be edited. Each PNG is made from its SVG at twice the size.
 
 Built by [Jaden Razo](https://github.com/JadenRazo). Code and original documentation are [MIT licensed](LICENSE). AWS and MobaXterm are third-party products; this project is independent and is not an AWS or Mobatek certification.
